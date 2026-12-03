@@ -10,8 +10,8 @@ System.register([], function (e) {
         unserializableError: "несеріалізована помилка",
         valueNewUpdatesAvailable: "{value}нові оновлення доступні",
         openLink: "Відкрити посилання",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Немає налаштування вмісту.",
+        noNotifications: "Немає повідомлень прямо зараз."
       })
     }
   }

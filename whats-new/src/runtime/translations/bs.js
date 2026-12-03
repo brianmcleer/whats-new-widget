@@ -3,7 +3,7 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "What's New",
+        _widgetLabel: "Što je novo",
         noLinkConfigured: "No link configured.",
         varCalciteColorStatusDangerD83020: "var(--calcite-color-status-danger, #d83020)",
         unknownError: "nepoznata greška",

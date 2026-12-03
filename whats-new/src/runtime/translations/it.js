@@ -10,8 +10,8 @@ System.register([], function (e) {
         unserializableError: "errore non serializzabile",
         valueNewUpdatesAvailable: "{value}, nuovi aggiornamenti disponibili",
         openLink: "Apri il link",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Nessun contenuto configurato.",
+        noNotifications: "Nessuna notifica in questo momento."
       })
     }
   }

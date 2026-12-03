@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Mi újság?",
+        _widgetLabel: "Újdonságok",
         noLinkConfigured: "Nincs konfigurálva.",
         varCalciteColorStatusDangerD83020: "var (--calcite- color- status- danger, # d83020)",
         unknownError: "ismeretlen hiba",
         unserializableError: "nem sorozható hiba",
         valueNewUpdatesAvailable: "{value}, új frissítések állnak rendelkezésre",
         openLink: "Megnyitás",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Nincs beállítva tartalom.",
+        noNotifications: "Most nincs bejelentés."
       })
     }
   }

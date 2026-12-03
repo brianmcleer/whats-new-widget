@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "อะไรใหม่",
+        _widgetLabel: "มีอะไรใหม่",
         noLinkConfigured: "ยังไม่มีการปรับแต่งที่อยู่เชื่อมโยง",
         varCalciteColorStatusDangerD83020: "VARIANCE(-- Ccalite-color-status-danguage, # d83020)",
         unknownError: "ข้อผิดพลาดไม่ทราบสาเหตุ",
         unserializableError: "ข้อผิดพลาดที่ไม่สามารถตรวจสอบได้",
         valueNewUpdatesAvailable: "{value}การปรับปรุงใหม่ที่มีอยู่",
         openLink: "เปิดลิงก์",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "ไม่มีการปรับแต่งเนื้อหา",
+        noNotifications: "ไม่มีสัญญาณในขณะนี้"
       })
     }
   }

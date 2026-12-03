@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Cái gì mới?",
+        _widgetLabel: "Có gì mới",
         noLinkConfigured: "Chưa cấu hình liên kết.",
         varCalciteColorStatusDangerD83020: "var (--calcite-color-status-do nguy hiểm, #d83020)",
         unknownError: "lỗi không rõ",
         unserializableError: "Lỗi không thể gửi đi được",
         valueNewUpdatesAvailable: "{value}, các cập nhật có sẵn",
         openLink: "Mở liên kết",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Chưa cấu hình nội dung.",
+        noNotifications: "Bây giờ không có thông báo."
       })
     }
   }

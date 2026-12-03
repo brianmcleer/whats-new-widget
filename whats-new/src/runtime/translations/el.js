@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Τι νέα;",
+        _widgetLabel: "Τι νέο υπάρχει",
         noLinkConfigured: "Δεν έχει ρυθμιστεί σύνδεση.",
         varCalciteColorStatusDangerD83020: "var(-- calcite-color-status-danger, #d83020)",
         unknownError: "άγνωστο σφάλμα",
         unserializableError: "σφάλμα μη ανιχνεύσιμο",
         valueNewUpdatesAvailable: "{value}, νέες διαθέσιμες ενημερώσεις",
         openLink: "Άνοιγμα δεσμού",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Δεν έχει ρυθμιστεί περιεχόμενο.",
+        noNotifications: "Καμία ειδοποίηση τώρα."
       })
     }
   }

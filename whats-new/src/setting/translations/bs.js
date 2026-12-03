@@ -5,7 +5,7 @@ System.register([], function (e) {
       e({
         announcement: "Announcement",
         title: "Naziv",
-        whatSNew: "What's New",
+        whatSNew: "Što je novo",
         announcementId: "Announcement ID",
         newId: "New ID",
         setIdToCurrentTimestampThis: "Set ID to current timestamp. This re-notifies all users.",

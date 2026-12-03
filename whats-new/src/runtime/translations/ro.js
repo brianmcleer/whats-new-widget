@@ -10,8 +10,8 @@ System.register([], function (e) {
         unserializableError: "eroare inoperabilă",
         valueNewUpdatesAvailable: "{value}, noi actualizări disponibile",
         openLink: "Deschide legătura",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Niciun conţinut configurat.",
+        noNotifications: "Fără notificări acum."
       })
     }
   }

@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Mitä uutta?",
+        _widgetLabel: "Uudet ominaisuudet",
         noLinkConfigured: "Linkkiä ei ole määritetty.",
         varCalciteColorStatusDangerD83020: "var(--kalsite-color-status-danger, #d83020)",
         unknownError: "tuntematon virhe",
         unserializableError: "epätavallinen virhe",
         valueNewUpdatesAvailable: "{value}, uudet päivitykset saatavilla",
         openLink: "Avoin linkki",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Sisältöä ei ole määritetty.",
+        noNotifications: "Ei ilmoituksia juuri nyt."
       })
     }
   }

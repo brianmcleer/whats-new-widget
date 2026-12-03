@@ -10,8 +10,8 @@ System.register([], function (e) {
         unserializableError: "טעות בלתי אפשרית",
         valueNewUpdatesAvailable: "{value}עדכונים חדשים זמינים",
         openLink: "קישור פתוח",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "שום תוכן לא מוגדר.",
+        noNotifications: "אין הודעות כרגע."
       })
     }
   }

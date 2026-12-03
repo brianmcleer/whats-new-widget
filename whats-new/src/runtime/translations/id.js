@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Apa New",
+        _widgetLabel: "Apa yang baru",
         noLinkConfigured: "Tidak ada link yang dikonfigurasi.",
         varCalciteColorStatusDangerD83020: "var (--calcite -colors -status- bahaya, # d83020)",
         unknownError: "galat tak dikenal",
         unserializableError: "kesalahan tidak serialisasi",
         valueNewUpdatesAvailable: "{value}, pemutakhiran baru tersedia",
         openLink: "Buka tautan",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Tidak ada isi yang dikonfigurasi.",
+        noNotifications: "Tidak ada pemberitahuan sekarang."
       })
     }
   }

@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Čo je nové?",
+        _widgetLabel: "Čo je nové",
         noLinkConfigured: "@ info",
         varCalciteColorStatusDangerD83020: "var(--calcit-color-status-danger #d83020)",
         unknownError: "neznáma chyba",
         unserializableError: "neserializovateľná chyba",
         valueNewUpdatesAvailable: "{value}, nové dostupné aktualizácie",
         openLink: "Otvoriť odkaz",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Žiadny obsah nakonfigurovaný.",
+        noNotifications: "Žiadne oznámenia."
       })
     }
   }

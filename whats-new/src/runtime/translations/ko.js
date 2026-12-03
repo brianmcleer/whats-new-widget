@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "새로운 소식",
+        _widgetLabel: "새로운 기능",
         noLinkConfigured: "설정된 링크가 없습니다.",
         varCalciteColorStatusDangerD83020: "var(----calcite-color-status-danger, #d83020)를 표현합니다.",
         unknownError: "알 수없는 오류",
         unserializableError: "unserializable 오류",
         valueNewUpdatesAvailable: "{value}, 유효한 새로운 갱신",
         openLink: "관련 링크",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "설정된 내용이 없습니다.",
+        noNotifications: "자주 묻는 질문"
       })
     }
   }

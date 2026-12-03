@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Hva er nytt",
+        _widgetLabel: "Nyheter",
         noLinkConfigured: "Ingen lenke konfigurert.",
         varCalciteColorStatusDangerD83020: "var(-calcite-color-status-danger, #d83020)",
         unknownError: "ukjent feil",
         unserializableError: "uiserbar feil",
         valueNewUpdatesAvailable: "{value}Ny oppdatering tilgjengelig",
         openLink: "Åpne lenke",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Ingen innhold konfigurert.",
+        noNotifications: "Ingen varsler akkurat nå."
       })
     }
   }

@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "怎么样?",
+        _widgetLabel: "新特性",
         noLinkConfigured: "未配置链接 。",
         varCalciteColorStatusDangerD83020: "var (- calcite- color- status- danger, #d83020) (英语).",
         unknownError: "未知错误",
         unserializableError: "无序错误",
         valueNewUpdatesAvailable: "{value},有新的更新",
         openLink: "打开链接",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "没有配置内容 。",
+        noNotifications: "现在没有通知"
       })
     }
   }

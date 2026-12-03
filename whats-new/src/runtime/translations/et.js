@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Mis on uus?",
+        _widgetLabel: "Mis on uut?",
         noLinkConfigured: "Ühtegi linki pole seadistatud.",
         varCalciteColorStatusDangerD83020: "var(- kaltsiit- värv- seisund- oht, #d83020)",
         unknownError: "tundmatu viga",
         unserializableError: "seeriaviisiline viga",
         valueNewUpdatesAvailable: "{value}, uued uuendused kättesaadavad",
         openLink: "Ava link",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Sisu pole seadistatud.",
+        noNotifications: "Ei mingeid teateid."
       })
     }
   }

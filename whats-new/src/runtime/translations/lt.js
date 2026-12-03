@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Kas naujo",
+        _widgetLabel: "Kas nauja",
         noLinkConfigured: "Nenurodyta jokia nuoroda.",
         varCalciteColorStatusDangerD83020: "var (--calcite- color-status-risk, # d83020)",
         unknownError: "nežinoma klaida",
         unserializableError: "nenustatoma klaida",
         valueNewUpdatesAvailable: "{value}, prieinami nauji atnaujinimai",
         openLink: "Atvira nuoroda",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "@ info: whatsthis",
+        noNotifications: "Dabar jokių pranešimų."
       })
     }
   }

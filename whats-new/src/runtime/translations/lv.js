@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Kas jauns",
+        _widgetLabel: "Jaunumi",
         noLinkConfigured: "Nav konfigurēta saite.",
         varCalciteColorStatusDangerD83020: "var(--kalcite-color-status-danger, #d83020)",
         unknownError: "nezināma kļūda",
         unserializableError: "nepārspējama kļūda",
         valueNewUpdatesAvailable: "{value}, pieejami jauni atjauninājumi",
         openLink: "Atvērt saiti",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Nav konfigurēts saturs.",
+        noNotifications: "Šobrīd paziņojumu nav."
       })
     }
   }

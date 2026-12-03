@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "新着情報",
+        _widgetLabel: "新機能",
         noLinkConfigured: "リンクの設定はありません。",
         varCalciteColorStatusDangerD83020: "var(----calcite-color-status-danger, #d83020) 株式会社ドリテック",
         unknownError: "未知のエラー",
         unserializableError: "unserializable エラー",
         valueNewUpdatesAvailable: "{value}、利用できる新しい更新",
         openLink: "サイトマップ",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "コンテンツ構成なし",
+        noNotifications: "今すぐ通知はありません。"
       })
     }
   }

@@ -3,15 +3,15 @@ System.register([], function (e) {
   return {
     execute: function () {
       e({
-        _widgetLabel: "Какво ново?",
+        _widgetLabel: "Какво ново",
         noLinkConfigured: "Няма конфигурирана връзка.",
         varCalciteColorStatusDangerD83020: "var(-calcite-color-status-danger, #d83020)",
         unknownError: "неизвестна грешка",
         unserializableError: "несериозна грешка",
         valueNewUpdatesAvailable: "{value}, нови актуализации",
         openLink: "Отваряне на връзка",
-        noContentConfigured: "No content configured.",
-        noNotifications: "No notifications right now."
+        noContentConfigured: "Няма конфигурирано съдържание.",
+        noNotifications: "В момента няма съобщения."
       })
     }
   }
