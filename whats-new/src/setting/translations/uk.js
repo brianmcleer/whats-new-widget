@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Як часто відкритий додаток виглядає для нових повідомлень. 0 перевіряє тільки при навантаженні програми.",
         feedAutoOpen: "Давайте термінові повідомлення від себе",
         feedAutoOpenHelp: "Повідомлення, що позначено як спливаючі в таблиці, відкриває панель раз на користувача, коли він прибуває.",
-        feedTintBell: "Колір дзвіночка для технічного обслуговування і відходів"
+        feedTintBell: "Колір дзвіночка для технічного обслуговування і відходів",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

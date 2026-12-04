@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "打开的应用程序多频繁地寻找新消息. 只有在应用程序装入时才进行0检查.",
         feedAutoOpen: "让紧急信息自己打开",
         feedAutoOpenHelp: "在表格中标为弹出的信件, 会在到达时打开每个用户的面板 。",
-        feedTintBell: "用于维护和停电的铃声颜色"
+        feedTintBell: "用于维护和停电的铃声颜色",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

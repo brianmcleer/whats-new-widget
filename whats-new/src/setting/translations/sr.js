@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Koliko često otvorena aplikacija traži nove poruke. 0 proverava samo kada aplikacija učitava.",
         feedAutoOpen: "Neka se hitne poruke same otvore.",
         feedAutoOpenHelp: "Poruka označena kao iskakanje u tabeli otvara panel jednom po korisniku kada stigne.",
-        feedTintBell: "Oboji zvono za održavanje i nestajanje."
+        feedTintBell: "Oboji zvono za održavanje i nestajanje.",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "開いたアプリが新しいメッセージに表示される頻度 0 アプリの読み込み時にのみチェックします。",
         feedAutoOpen: "緊急メッセージは、自分自身で開くようにしましょう",
         feedAutoOpenHelp: "表のポップアップとしてフラグが付けられたメッセージは、ユーザーが到達したときにパネルを1回開きます。",
-        feedTintBell: "メンテナンスと停電のためのベルを着色"
+        feedTintBell: "メンテナンスと停電のためのベルを着色",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "자주 열리는 앱이 새 메시지에 표시됩니다. 0은 앱로드 때만 체크합니다.",
         feedAutoOpen: "자주 묻는 질문",
         feedAutoOpenHelp: "테이블에 팝업으로 메시지가 도착하면 사용자가 한 번 패널을 엽니 다.",
-        feedTintBell: "색상 유지 보수 및 아웃시벨"
+        feedTintBell: "색상 유지 보수 및 아웃시벨",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

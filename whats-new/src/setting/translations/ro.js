@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Cât de des o aplicație deschisă caută mesaje noi. 0 controale numai atunci când aplicația se încarcă.",
         feedAutoOpen: "Lăsaţi mesajele urgente să se deschidă singure.",
         feedAutoOpenHelp: "Un mesaj marcat ca popup în tabel deschide panoul o dată pe utilizator atunci când ajunge.",
-        feedTintBell: "Culoare clopot pentru întreținere și întreruperi"
+        feedTintBell: "Culoare clopot pentru întreținere și întreruperi",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

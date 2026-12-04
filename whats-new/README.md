@@ -1,4 +1,4 @@
-# What's New widget (Experience Builder 1.20)
+# What's New widget (Experience Builder 1.22)
 
 A notification-bell widget for ArcGIS Experience Builder that announces new
 features or updates to users. Tiny bell, red dot, click to reveal the
@@ -41,8 +41,22 @@ whats-new/
     ├── calcite-elements.d.ts    <- TypeScript types for Calcite web components
     ├── runtime/
     │   └── widget.tsx
-    └── setting/
-        └── setting.tsx
+    ├── setting/
+    │   └── setting.tsx
+    └── shared/
+        ├── beacon.ts            <- anonymous usage telemetry
+        └── feed.ts              <- notification feed reader and sanitizer
+tests/
+    ├── helpers/load.cjs         <- loads the TypeScript with the client's own TypeScript
+    ├── feed.test.cjs            <- feed URL checks, message selection, cancel and error codes
+    └── source.test.cjs          <- translation keys and accessibility checks
+```
+
+Run the tests from the widget folder (no packages to install; they use the
+TypeScript that ships in the Experience Builder client):
+
+```
+node --test "tests/*.test.cjs"
 ```
 
 ## Install
@@ -157,6 +171,14 @@ administrators can still edit rows from the item's Data tab or by script.
   `<strong>`, `<em>`, `<ul>`, `<ol>`, `<li>`, `<br>` and `<a>`. For
   a sub-heading use a bold paragraph, `<p><strong>What to expect</strong></p>`,
   instead of a heading tag.
+- The table is public, so anyone can read every row straight from the
+  service, including messages aimed only at internal apps. Audience and app
+  tags decide where a message shows, not who can read it. Keep anything
+  sensitive out of the feed.
+- A feed check that is still running is cancelled when a newer one starts or
+  the widget closes. The settings **Test** button reports failures in the
+  author's language (not shared publicly, timed out, unreachable, or the
+  server's error code).
 
 ## Content modes
 
@@ -208,6 +230,9 @@ indicator dot is `aria-hidden` so screen readers do not announce it
 separately. `calcite-popover` and `calcite-dialog` provide the
 appropriate dialog roles and focus trapping while open. Escape closes
 both modes; the button is keyboard accessible with a visible focus ring.
+New notifications are announced through a polite live region, since the
+red dot alone is visual only, and the settings **Test** result is announced
+the same way. Muted text uses the Calcite muted text color (4.5:1 contrast).
 
 ## Usage telemetry
 

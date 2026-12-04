@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Колко често отворено приложение изглежда за нови съобщения. 0 проверява само когато приложението товари.",
         feedAutoOpen: "Нека спешните съобщения се отворят сами.",
         feedAutoOpenHelp: "Съобщението, отбелязано като изскачане на масата, отваря панела веднъж на потребител, когато пристигне.",
-        feedTintBell: "Цвят на звънеца за поддръжка и прекъсвания"
+        feedTintBell: "Цвят на звънеца за поддръжка и прекъсвания",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

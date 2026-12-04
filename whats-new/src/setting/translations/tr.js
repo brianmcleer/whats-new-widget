@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Ne sıklıkta açık bir uygulama yeni mesajlar için görünüyor. 0 sadece uygulama yükleri olduğunda kontrol eder.",
         feedAutoOpen: "Kendileriyle açık olan acil mesajlar",
         feedAutoOpenHelp: "Masada popup olarak bir mesaj, geldiğinde bir kez paneli açar.",
-        feedTintBell: "Bakım ve kesintiler için zil rengi"
+        feedTintBell: "Bakım ve kesintiler için zil rengi",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

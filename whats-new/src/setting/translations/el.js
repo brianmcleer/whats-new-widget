@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Πόσο συχνά μια ανοικτή εφαρμογή ψάχνει για νέα μηνύματα. 0 ελέγχει μόνο όταν φορτώνει η εφαρμογή.",
         feedAutoOpen: "Αφήστε τα επείγοντα μηνύματα να ανοίξουν μόνα τους",
         feedAutoOpenHelp: "Ένα μήνυμα που επισημαίνεται ως αναδυόμενο στον πίνακα ανοίγει τον πίνακα μία φορά ανά χρήστη όταν φτάνει.",
-        feedTintBell: "Χρώμα της καμπάνας για συντήρηση και διακοπές"
+        feedTintBell: "Χρώμα της καμπάνας για συντήρηση και διακοπές",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

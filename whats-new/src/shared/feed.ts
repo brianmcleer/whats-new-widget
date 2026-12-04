@@ -60,27 +60,106 @@ export function normalizeFeedUrl (raw: string): string | null {
   return url
 }
 
-/** Fetches every active row. Throws on a network error, a timeout or a service error. */
-export async function fetchFeedRows (rawUrl: string): Promise<any[]> {
+/**
+ * Why a feed check failed, so the settings panel can say it in the user's language:
+ * bad-url (not a table URL), timeout (no answer in time), network (could not reach it),
+ * http (the server answered with an error status), not-shared (the table needs a token:
+ * share it with Everyone), service (the table answered with an error), abort (cancelled).
+ */
+export type FeedErrorCode = 'bad-url' | 'timeout' | 'network' | 'http' | 'not-shared' | 'service' | 'abort'
+
+export interface FeedError extends Error {
+  code: FeedErrorCode
+  /** HTTP status or ArcGIS error code, when there is one. */
+  detail?: string
+}
+
+function feedError (code: FeedErrorCode, message: string, detail?: string): FeedError {
+  const e = new Error(message) as FeedError
+  e.code = code
+  if (detail) e.detail = detail
+  if (code === 'abort') e.name = 'AbortError'
+  return e
+}
+
+function abortError (): FeedError {
+  return feedError('abort', 'feed request cancelled')
+}
+
+/** The FeedErrorCode of an error thrown by fetchFeedRows; 'network' for anything else. */
+export function feedErrorCode (e: any): FeedErrorCode {
+  if (e && typeof e.code === 'string' &&
+    ['bad-url', 'timeout', 'network', 'http', 'not-shared', 'service', 'abort'].indexOf(e.code) >= 0) {
+    return e.code
+  }
+  return isAbortError(e) ? 'abort' : 'network'
+}
+
+// ArcGIS answers these when a secured table is read without a token.
+const NOT_SHARED_CODES = ['498', '499', '403']
+
+/** True when an error is a cancelled request (the caller aborted it), not a failure. */
+export function isAbortError (e: any): boolean {
+  return !!e && (e.name === 'AbortError' || e.name === 'CanceledError')
+}
+
+/**
+ * Fetches every active row. Throws on a network error, a timeout or a service error.
+ * Pass `signal` to cancel the request (a newer check started, or the widget closed);
+ * a cancelled request rejects with an AbortError, which callers should not report.
+ */
+export async function fetchFeedRows (rawUrl: string, signal?: AbortSignal): Promise<any[]> {
   const url = normalizeFeedUrl(rawUrl)
-  if (!url) throw new Error('feed url is not a valid https table url')
+  if (!url) throw feedError('bad-url', 'feed url is not a valid https table url')
+  if (signal && signal.aborted) throw abortError()
   const query = url + '/query?where=' + encodeURIComponent('active = 1') +
     '&outFields=*&returnGeometry=false&f=json'
   const controller = typeof AbortController === 'function' ? new AbortController() : null
-  const timer = controller ? setTimeout(() => { controller.abort() }, FETCH_TIMEOUT_MS) : null
+  let timedOut = false
+  const timer = controller ? setTimeout(() => { timedOut = true; controller.abort() }, FETCH_TIMEOUT_MS) : null
+  const onCallerAbort = () => { if (controller) controller.abort() }
+  if (signal && controller) signal.addEventListener('abort', onCallerAbort)
   try {
-    const res = await fetch(query, {
-      cache: 'no-store',
-      credentials: 'omit',
-      signal: controller ? controller.signal : undefined
-    })
-    if (!res.ok) throw new Error('feed http ' + res.status)
-    const json = await res.json()
-    if (json && json.error) throw new Error('feed error ' + (json.error.code || '') + ' ' + (json.error.message || ''))
+    let res: Response
+    try {
+      res = await fetch(query, {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: controller ? controller.signal : undefined
+      })
+    } catch (e) {
+      if (signal && signal.aborted) throw abortError()
+      if (timedOut) throw feedError('timeout', 'feed request timed out')
+      throw feedError('network', 'feed request failed: ' + String((e && (e as any).message) || e))
+    }
+    if (!res.ok) {
+      const status = String(res.status)
+      if (NOT_SHARED_CODES.indexOf(status) >= 0) throw feedError('not-shared', 'feed http ' + status, status)
+      throw feedError('http', 'feed http ' + status, status)
+    }
+    let json: any
+    try {
+      json = await res.json()
+    } catch (e) {
+      if (signal && signal.aborted) throw abortError()
+      if (timedOut) throw feedError('timeout', 'feed request timed out')
+      throw feedError('service', 'feed answer was not JSON', 'not JSON')
+    }
+    if (json && json.error) {
+      const code = String(json.error.code || '')
+      const msg = 'feed error ' + code + ' ' + (json.error.message || '')
+      if (NOT_SHARED_CODES.indexOf(code) >= 0) throw feedError('not-shared', msg, code)
+      throw feedError('service', msg, code || undefined)
+    }
     const features = json && Array.isArray(json.features) ? json.features : []
     return features.map((f: any) => (f && f.attributes) || {})
+  } catch (e) {
+    // A caller's cancel surfaces as AbortError; the internal timeout stays a real failure.
+    if (signal && signal.aborted) throw abortError()
+    throw e
   } finally {
     if (timer) clearTimeout(timer)
+    if (signal) signal.removeEventListener('abort', onCallerAbort)
   }
 }
 

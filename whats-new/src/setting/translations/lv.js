@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Cik bieži atvērta lietotne meklē jaunus ziņojumus. 0 pārbauda tikai tad, ja lietotne ir noslogota.",
         feedAutoOpen: "Ļaut steidzamiem ziņojumiem atvērt pašiem",
         feedAutoOpenHelp: "Ziņojums, kas tabulā atzīmēts kā izlecošs, atver paneli vienu reizi katram lietotājam, kad tas ierodas.",
-        feedTintBell: "Krāsa zvans uzturēšanai un atslēgumiem"
+        feedTintBell: "Krāsa zvans uzturēšanai un atslēgumiem",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

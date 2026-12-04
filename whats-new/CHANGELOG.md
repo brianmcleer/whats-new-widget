@@ -2,6 +2,22 @@
 
 Newest first. Every release bumps `manifest.json` and `package.json` together.
 
+## 1.2.2 (2026-12-04)
+
+Esri check for Experience Builder 1.22 (Maps SDK for JavaScript 5.2.0, `@arcgis/core` 5.2.0 from `client\pnpm-lock.yaml`). The widget has no map code, so the Maps SDK items (popups, highlights, watches, projection, view.ui) do not apply; the feed request, authentication and accessibility items were checked.
+
+- Fixed: feed checks can be cancelled. A new check cancels the one still running, and closing the widget cancels whatever is in flight. A cancelled check is not reported as a feed error.
+- Fixed: new notifications are announced to screen readers through a polite live region. The red dot alone was visual only.
+- Fixed: the feed Test result in settings is announced to screen readers, with a "Checking the table..." line while it runs.
+- Fixed: muted empty-state text ("No content configured", "No link configured", "No notifications right now") uses the Calcite muted text color, which meets 4.5:1 contrast; the old #888 did not.
+- Changed: the announcement ID placeholder in settings comes from the translation file instead of hard-coded English.
+- Changed: a failed settings **Test** now says why in the author's language: not shared publicly (ArcGIS error 498, 499 or 403), timed out, unreachable, or the server's error code. It no longer shows the raw error text. `fetchFeedRows` errors carry a `code` for this.
+- Added: a `node --test` suite (`tests/`, 21 tests) using the TypeScript in the Experience Builder client, same loader as the Right Click widget. It covers feed URL checks, message selection, the sanitizer fallback, cancel, timeout and error codes, translation keys, and the accessibility pieces above. Run `node --test "tests/*.test.cjs"` from the widget folder.
+- Docs: README notes the table is public, so messages aimed at internal apps can still be read from the service; keep sensitive notices out of it.
+- Translations: the new settings strings are English until the next exb-i18n-kit sync.
+- Fixed: `package-lock.json` version now matches `manifest.json` and `package.json` (it still said 1.1.0).
+- Docs: README names Experience Builder 1.22.
+
 ## 1.2.1 (2026-11-25)
 
 - Changed: with a feed URL set and no active messages, an app that leaves its own content blank now shows "No notifications right now." instead of "No content configured."

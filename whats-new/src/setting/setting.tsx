@@ -15,7 +15,7 @@ import {
 } from 'jimu-ui'
 import { ColorPicker } from 'jimu-ui/basic/color-picker'
 import type { IMConfig, LogicalPlacement, FeedAudience } from '../config'
-import { fetchFeedRows, normalizeFeedUrl, selectMessages } from '../shared/feed'
+import { feedErrorCode, fetchFeedRows, normalizeFeedUrl, selectMessages } from '../shared/feed'
 import 'calcite-components'
 import { hooks as __exbI18nHooks } from 'jimu-core';
 import __exbI18nMessages from './translations/default';
@@ -129,6 +129,19 @@ export default function Setting (props: AllWidgetSettingProps<IMConfig>) {
     const feedUrlValue = (config.feedUrl || '').trim()
     const feedUrlBad = !!feedUrlValue && !normalizeFeedUrl(feedUrlValue)
 
+    // A failed Test in the author's language, with the server's status or code kept in brackets.
+    const feedErrorText = (e: any): string => {
+        const detail = (e && e.detail) ? String(e.detail) : ''
+        switch (feedErrorCode(e)) {
+            case 'bad-url': return t('feedUrlInvalid')
+            case 'timeout': return t('feedErrTimeout')
+            case 'not-shared': return __t('feedErrNotShared', { value: detail })
+            case 'http': return __t('feedErrHttp', { value: detail })
+            case 'service': return __t('feedErrService', { value: detail || '?' })
+            default: return t('feedErrNetwork')
+        }
+    }
+
     const testFeed = async () => {
         setFeedTesting(true)
         setFeedTest(null)
@@ -140,7 +153,7 @@ export default function Setting (props: AllWidgetSettingProps<IMConfig>) {
             })
             setFeedTest({ ok: true, text: __t('feedTestOk', { total: rows.length, shown: shown.length }) })
         } catch (e) {
-            setFeedTest({ ok: false, text: __t('feedTestFailed', { value: String((e && (e as any).message) || e) }) })
+            setFeedTest({ ok: false, text: __t('feedTestFailed', { value: feedErrorText(e) }) })
         }
         setFeedTesting(false)
     }
@@ -163,7 +176,7 @@ export default function Setting (props: AllWidgetSettingProps<IMConfig>) {
                             <TextInput
                                 value={config.announcementId || ''}
                                 onChange={(e) => { update('announcementId', e.target.value) }}
-                                placeholder="e.g. 2026-05-15-1742"
+                                placeholder={t('announcementIdPlaceholder')}
                                 style={{ width: '100%' }}
                             />
                         </div>
@@ -262,11 +275,19 @@ export default function Setting (props: AllWidgetSettingProps<IMConfig>) {
                             <br /><strong>{t('feedUrlInvalid')}</strong>
                         </Fragment>
                     )}
-                    {feedTest && (
-                        <Fragment>
-                            <br /><strong style={{ color: feedTest.ok ? 'var(--calcite-color-status-success, #35ac46)' : 'var(--calcite-color-status-danger, #d83020)' }}>{feedTest.text}</strong>
-                        </Fragment>
-                    )}
+                    {/* Test result: a live region so screen readers hear the outcome. */}
+                    <span role="status" aria-live="polite">
+                        {feedTesting && (
+                            <Fragment>
+                                <br />{t('feedTesting')}
+                            </Fragment>
+                        )}
+                        {feedTest && (
+                            <Fragment>
+                                <br /><strong style={{ color: feedTest.ok ? 'var(--calcite-color-status-success, #35ac46)' : 'var(--calcite-color-status-danger, #d83020)' }}>{feedTest.text}</strong>
+                            </Fragment>
+                        )}
+                    </span>
                 </div>
 
                 {!!feedUrlValue && (

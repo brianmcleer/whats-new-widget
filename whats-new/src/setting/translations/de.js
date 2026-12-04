@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Wie oft sucht eine offene app nach neuen nachrichten. 0 prüft nur, wenn die App geladen wird.",
         feedAutoOpen: "Lassen Sie dringende Nachrichten von selbst öffnen",
         feedAutoOpenHelp: "Eine Nachricht, die in der Tabelle als Popup gekennzeichnet ist, öffnet das Panel einmal pro Benutzer, wenn es ankommt.",
-        feedTintBell: "Farbe die Glocke für Wartung und Ausfälle"
+        feedTintBell: "Farbe die Glocke für Wartung und Ausfälle",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Com sovint una aplicació oberta cerca missatges nous. 0 comprovacions només quan l'aplicació carrega.",
         feedAutoOpen: "Permet que els missatges urgents s' obrin per ells mateixos",
         feedAutoOpenHelp: "Un missatge marcat com a emergent en la taula obre el plafó una vegada per l' usuari quan arribi.",
-        feedTintBell: "Color la campana per a manteniment iagesName"
+        feedTintBell: "Color la campana per a manteniment iagesName",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

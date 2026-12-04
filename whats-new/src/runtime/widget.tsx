@@ -15,7 +15,7 @@ import { React, type AllWidgetProps } from 'jimu-core'
 import type { IMConfig } from '../config'
 import { beacon } from '../shared/beacon'
 import type { BeaconHandle } from '../shared/beacon'
-import { fetchFeedRows, selectMessages, topType } from '../shared/feed'
+import { fetchFeedRows, isAbortError, selectMessages, topType } from '../shared/feed'
 import type { FeedMessage, FeedType } from '../shared/feed'
 import 'calcite-components'
 import { hooks as __exbI18nHooks } from 'jimu-core';
@@ -31,6 +31,13 @@ const DEFAULT_CONTENT_WIDTH = 320
 const IFRAME_HEIGHT = 400
 const DEFAULT_FEED_REFRESH_MINUTES = 5
 const MAX_STORED_IDS = 100
+// Muted text with at least 4.5:1 contrast on the light Calcite background.
+const MUTED_TEXT = 'var(--calcite-color-text-3, #6a6a6a)'
+// Visually hidden but read by screen readers (the live region below).
+const SR_ONLY: React.CSSProperties = {
+    position: 'absolute', width: 1, height: 1, padding: 0, margin: -1,
+    overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0
+}
 
 const NOTICE_KIND: { [k in FeedType]: string } = {
     outage: 'danger',
@@ -158,11 +165,17 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
             return
         }
         let cancelled = false
+        // One request at a time: a new check cancels the one before it, and
+        // closing the widget cancels whatever is still in flight.
+        let inFlight: AbortController | null = null
         const inBuilder = !!(window as any).jimuConfig?.isInBuilder
 
         const load = async () => {
+            if (inFlight) inFlight.abort()
+            const controller = typeof AbortController === 'function' ? new AbortController() : null
+            inFlight = controller
             try {
-                const rows = await fetchFeedRows(feedUrl)
+                const rows = await fetchFeedRows(feedUrl, controller ? controller.signal : undefined)
                 if (cancelled) return
                 const messages = selectMessages(rows, {
                     audience: config.feedAudience || '',
@@ -187,6 +200,8 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
                     setFeedUnseen(unseen)
                 }
             } catch (e) {
+                // A cancelled check is not a failed feed.
+                if (cancelled || isAbortError(e)) return
                 if (!feedErrorSent.current) {
                     feedErrorSent.current = true
                     beaconRef.current?.error(e, 'feed')
@@ -203,6 +218,7 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
             : null
         return () => {
             cancelled = true
+            if (inFlight) inFlight.abort()
             if (timer != null) window.clearInterval(timer)
         }
     }, [feedOn, feedUrl, config.feedAudience, config.feedAppTag, config.feedRefreshMinutes,
@@ -282,7 +298,7 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
         if (config.contentMode === 'link') {
             if (!config.linkUrl) {
                 return (
-                    <div style={{ padding: '12px 16px', color: '#666' }}>
+                    <div style={{ padding: '12px 16px', color: MUTED_TEXT }}>
                         {t('noLinkConfigured')}
                     </div>
                 )
@@ -326,7 +342,7 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
                     lineHeight: 1.5
                 }}
                 dangerouslySetInnerHTML={{
-                    __html: config.htmlContent || `<p style="color:#888">${t('noContentConfigured')}</p>`
+                    __html: config.htmlContent || `<p style="color:${MUTED_TEXT}">${t('noContentConfigured')}</p>`
                 }}
             />
         )
@@ -337,7 +353,7 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
         const local = renderLocal()
         if (!feed && !local) {
             return (
-                <div style={{ padding: '12px 16px', color: '#666' }}>
+                <div style={{ padding: '12px 16px', color: MUTED_TEXT }}>
                     {feedOn ? t('noNotifications') : t('noContentConfigured')}
                 </div>
             )
@@ -397,6 +413,11 @@ export default function Widget (props: AllWidgetProps<IMConfig>): React.ReactEle
                     '--calcite-action-text-color': bellColor,
                 }}
             />
+
+            {/* Announces new notifications to screen readers; the dot alone is visual only. */}
+            <span role="status" aria-live="polite" style={SR_ONLY}>
+                {hasUnseen ? ariaLabel : ''}
+            </span>
 
             {isModal && (
                 <calcite-dialog

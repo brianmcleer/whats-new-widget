@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Kuinka usein avoin sovellus etsii uusia viestejä. 0 tarkistaa vain, kun sovellus lataa.",
         feedAutoOpen: "Anna kiireisten viestien avautua itsestään",
         feedAutoOpenHelp: "Pöydän ponnahdusikkunaksi merkitty viesti avaa paneelin kerran käyttäjää kohti.",
-        feedTintBell: "Väri kello huolto ja sammutukset"
+        feedTintBell: "Väri kello huolto ja sammutukset",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

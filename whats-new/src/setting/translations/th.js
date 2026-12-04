@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "บ่อยแค่ไหนที่แอพที่เปิดอยู่ จะมองหาข้อความใหม่ ตรวจสอบเมื่อโหลดโปรแกรมเท่านั้น",
         feedAutoOpen: "เปิด ข้อความ ด่วน ด้วย ตัว เอง",
         feedAutoOpenHelp: "จดหมายถูกตั้งสถานะเป็นหน้าต่างผุดอยู่ในตาราง เปิดพาเนลหนึ่งครั้งต่อผู้ใช้เมื่อมันมาถึง",
-        feedTintBell: "ทา สี ระฆัง เพื่อ บํารุง รักษา และ ทํา ความ สะอาด"
+        feedTintBell: "ทา สี ระฆัง เพื่อ บํารุง รักษา และ ทํา ความ สะอาด",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

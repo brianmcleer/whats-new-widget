@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Kako pogosto odprta aplikacija išče nova sporočila. 0 preverjanja samo, če se aplikacija naloži.",
         feedAutoOpen: "Naj se nujna sporočila odprejo sama.",
         feedAutoOpenHelp: "Sporočilo, označeno kot pojav v tabeli, odpre pult enkrat na uporabnika, ko prispe.",
-        feedTintBell: "Barva zvonec za vzdrževanje in izpade"
+        feedTintBell: "Barva zvonec za vzdrževanje in izpade",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

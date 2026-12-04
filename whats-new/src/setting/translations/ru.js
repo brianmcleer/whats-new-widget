@@ -85,7 +85,14 @@ System.register([], function (e) {
         feedRefreshHelp: "Как часто открытое приложение ищет новые сообщения 0 проверяется только при загрузке приложения.",
         feedAutoOpen: "Срочные сообщения открываются сами собой",
         feedAutoOpenHelp: "Сообщение, помеченное как всплывающее в таблице, открывает панель один раз на пользователя, когда оно приходит.",
-        feedTintBell: "Цвет колокола для обслуживания и отключений"
+        feedTintBell: "Цвет колокола для обслуживания и отключений",
+        announcementIdPlaceholder: "e.g. 2026-05-15-1742",
+        feedTesting: "Checking the table...",
+        feedErrTimeout: "the table did not answer within 10 seconds.",
+        feedErrNetwork: "the table could not be reached. Check the URL and the network.",
+        feedErrNotShared: "the table is not shared publicly ({value}). Share it with Everyone, read only, so apps can read it.",
+        feedErrHttp: "the server answered with an error (HTTP {value}).",
+        feedErrService: "the table answered with an error ({value})."
       })
     }
   }

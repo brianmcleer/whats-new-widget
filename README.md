@@ -133,14 +133,14 @@ powershell -ExecutionPolicy Bypass -File .\publish.ps1 -Release v1.2.0
 
 First run auto-creates the GitHub repo via `gh` CLI. Subsequent runs just
 push. The script reads from
-`C:\arcgis-experience-builder-1.21\client\your-extensions\widgets\whats-new`.
+`C:\arcgis-experience-builder-1.22\client\your-extensions\widgets\whats-new`.
 Edit the three variables at the top of `publish.ps1` if any of that changes.
 
 ## Version compatibility
 
-Built and tested on Experience Builder Developer Edition 1.20. EB 1.19
-should also work (same React 19 boundary). EB 1.18 and earlier are not
-supported.
+Built and tested on Experience Builder Developer Edition 1.22 (Maps SDK for
+JavaScript 5.2.0). EB 1.20 and 1.21 should also work (same React 19
+boundary). EB 1.18 and earlier are not supported.
 
 <!-- exb-i18n:languages -->
 ## Languages
