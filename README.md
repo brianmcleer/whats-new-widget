@@ -105,7 +105,7 @@ whats-new-widget/
 Grab the latest `whats-new.zip` from the
 [Releases](../../releases) page (or from the Esri Community post above),
 extract it, and drop the `whats-new/` folder into your EB install at
-`client/your-extensions/widgets/whats-new/`. Then run `npm install` in the
+`client/your-extensions/widgets/whats-new/`. Then run `pnpm install` in the
 `client` folder and restart.
 
 Full install steps and troubleshooting are in
